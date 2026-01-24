@@ -106,7 +106,7 @@ public class EditTask extends Actions {
         }
 
         if (!parts[2].equals("-")) {
-            TodoList.tasks.get(parts[0]).setDueDate(DateSorting.parseDate("dd-mm-yyyy", parts[2]));
+            TodoList.tasks.get(parts[0]).setDueDate(DateSorting.parseDate("dd-MM-yyyy", parts[2]));
             isTaskEdited = true;
         }
 
