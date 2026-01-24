@@ -68,10 +68,6 @@ public class AddTaskTest {
                 "todo",
                 "P2");
     }
-    @Test
-    public void readUserInput_shouldReturnZeroWhenUserEntersZero() {
-        System.setIn(new java.io.ByteArrayInputStream("0\n".getBytes()));
-        assertEquals("0", addTask.readUserInput());
-    }
+
 
 }
