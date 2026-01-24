@@ -44,8 +44,8 @@ public class TaskTest {
     @Test
     public void StatusTest_correct() {
         Task task = new Task();
-        task.setStatus("Working");
-        String expected = "Working";
+        task.setStatus("todo");
+        String expected = "todo";
         assertEquals(expected, task.getStatus());
 
     }
@@ -61,55 +61,50 @@ public class TaskTest {
 
     @Test
     public void CreateTask_correct(){
-        LocalDate date=LocalDate.of(2020,10,20);
+        LocalDate date=LocalDate.of(2026,10,20);
         Task task=Task.buildTask("1","title1",date,"in progress","testing");
         assertEquals("1",task.getId());
         assertEquals("title1",task.getTitle());
-        assertEquals(LocalDate.of(2020,10,20),task.getDueDate());
+        assertEquals(LocalDate.of(2026,10,20),task.getDueDate());
         assertEquals("in progress",task.getStatus());
         assertEquals("testing",task.getProjectName());
     }
 
     @Test
     public void toString_correct(){
-        LocalDate date=LocalDate.of(2020,10,20);
+        LocalDate date=LocalDate.of(2026,10,20);
         Task task=Task.buildTask("1","title1",date,"in progress","testing");
-        String expexted= "1,title1,20-10-2020,in progress,testing";
+        String expexted= "1,title1,20-10-2026,in progress,testing";
         assertEquals(expexted,task.toString());
 
     }
 
-    @Test
-    public void IdTest_ShouldAllowNullIdValue(){
+    @Test(expected = IllegalArgumentException.class)
+    public void IdTest_ShouldRejectNullId(){
         Task task=new Task();
         task.setId(null);
-        assertNull(task.getId());
     }
 
-    @Test
-    public void IdTest_ShouldAllowNegativeValue(){
+    @Test(expected = IllegalArgumentException.class)
+    public void IdTest_ShouldRejectNegativeValue(){
         Task task=new Task();
         task.setId("-1");
-        assertEquals("-1", task.getId());
     }
-    @Test
-    public void titleTest_ShouldAllowEmptyString(){
+    @Test(expected = IllegalArgumentException.class)
+    public void titleTest_ShouldRejectEmptyString(){
         Task task=new Task();
         task.setTitle("");
-        assertEquals("",task.getTitle());
     }
 
-    @Test
-    public void status_shouldAllowIncoherentStatus(){
+    @Test(expected = IllegalArgumentException.class)
+    public void status_shouldRejectIncoherentStatus(){
         Task task=new Task();
         task.setStatus("hello world");
-        assertEquals("hello world",task.getStatus());
     }
-    @Test
-    public void projectName_shouldAllowNullName(){
+    @Test(expected = IllegalArgumentException.class)
+    public void projectName_shouldRejectNullName(){
         Task task=new Task();
         task.setProjectName(null);
-        assertNull(task.getProjectName());
     }
 
     @Test(expected = NullPointerException.class)
@@ -118,12 +113,17 @@ public class TaskTest {
         task.toString();
     }
 
-    @Test
-    public void DueDate_shouldAllowPastDates(){
+    @Test(expected = IllegalArgumentException.class)
+    public void DueDate_shouldRejectPastDates(){
         Task task=new Task();
         LocalDate date=LocalDate.of(1990,12,1);
         task.setDueDate(date);
-        assertEquals(date,task.getDueDate());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void IdTest_ShouldRejectAlphanumericalID() {
+        Task task = new Task();
+        task.setId("dhhjfh");
     }
 
 
