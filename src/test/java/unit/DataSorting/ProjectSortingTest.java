@@ -1,4 +1,4 @@
-package unit;
+package unit.DataSorting;
 
 import IP.TodoListApplication.App.Task;
 import IP.TodoListApplication.App.TodoList;
@@ -49,8 +49,7 @@ public class ProjectSortingTest {
         projectSorting.executeAction("sort");
         assertTrue("La liste doit rester vide", TodoList.tasks.isEmpty());
     }
-
-    @Test(expected = NullPointerException.class)
+    @Test(expected = IllegalArgumentException.class)
     public void executeAction_shouldFailWhenProjectNameIsNull() {
         Task valid = Task.buildTask("1", "T1", LocalDate.now(), "todo", "A");
         Task invalid = Task.buildTask("2", "T2", LocalDate.now(), "todo", null);

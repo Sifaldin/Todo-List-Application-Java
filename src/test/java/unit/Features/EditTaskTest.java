@@ -1,4 +1,4 @@
-package unit;
+package unit.Features;
 
 import IP.TodoListApplication.App.Task;
 import IP.TodoListApplication.App.TodoList;
@@ -22,7 +22,7 @@ public class EditTaskTest {
         Task initialTask = Task.buildTask(
                 "1",
                 "Titre Initial",
-                LocalDate.of(2024, 1, 1),
+                LocalDate.of(2027, 1, 1),
                 "todo",
                 "Projet Initial"
         );
@@ -46,7 +46,7 @@ public class EditTaskTest {
         Task task = TodoList.tasks.get("1");
         assertTask(task,
                 "Nouveau Titre",
-                LocalDate.of(2024, 1, 1),
+                LocalDate.of(2027, 1, 1),
                 "todo",
                 "Projet Initial"
         );
@@ -54,12 +54,12 @@ public class EditTaskTest {
 
     @Test
     public void executeAction_shouldUpdateEverythingExceptTitle() {
-        editTask.executeAction("1,-,15-12-2025,done,Nouveau Projet");
+        editTask.executeAction("1,-,15-12-2026,done,Nouveau Projet");
 
         Task task = TodoList.tasks.get("1");
         assertTask(task,
                 "Titre Initial",
-                LocalDate.of(2025, 12, 15),
+                LocalDate.of(2026, 12, 15),
                 "done",
                 "Nouveau Projet"
         );
@@ -72,7 +72,7 @@ public class EditTaskTest {
         Task task = TodoList.tasks.get("1");
         assertTask(task,
                 "Titre Initial",
-                LocalDate.of(2024, 1, 1),
+                LocalDate.of(2027, 1, 1),
                 "todo",
                 "Projet Initial"
         );
@@ -101,25 +101,19 @@ public class EditTaskTest {
     }
 
 
-    @Test
-    public void executeAction_shouldAllowEmptyTitleIfProvided() {
-        editTask.executeAction("1,,-,-,-");
 
-        Task task = TodoList.tasks.get("1");
-        assertTask(task,
-                "",
-                LocalDate.of(2024, 1, 1),
-                "todo",
-                "Projet Initial"
-        );
-    }
+ @Test(expected = IllegalArgumentException.class)
+ public void executeAction_shouldFailWhenTitleIsBlank() {
+     editTask.executeAction("1, ,-,-,-");
+ }
+
     @Test
     public void executeAction_shouldUpdateOnlyStatus() {
         editTask.executeAction("1,-,-,done,-");
 
         assertTask(TodoList.tasks.get("1"),
                 "Titre Initial",
-                LocalDate.of(2024, 1, 1),
+                LocalDate.of(2027, 1, 1),
                 "done",
                 "Projet Initial");
     }

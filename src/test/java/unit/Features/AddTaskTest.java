@@ -1,4 +1,4 @@
-package unit;
+package unit.Features;
 
 import IP.TodoListApplication.App.Task;
 import IP.TodoListApplication.App.TodoList;
@@ -53,18 +53,18 @@ public class AddTaskTest {
 
     @Test(expected = java.time.format.DateTimeParseException.class)
     public void executeAction_shouldFailForInvalidDate() {
-        addTask.executeAction("12,Test,10-13-2025,todo,Projet");
+        addTask.executeAction("12,Test,10-13-2026,todo,Projet");
     }
 
     @Test
     public void executeAction_shouldOverwriteExistingId_whenCalledWithoutValidation() {
         TodoList.tasks.put("1", Task.buildTask("1", "Ancien", LocalDate.now(), "done", "P1"));
 
-        addTask.executeAction("1,Nouveau,25-12-2025,todo,P2");
+        addTask.executeAction("1,Nouveau,25-12-2026,todo,P2");
 
         assertTask(TodoList.tasks.get("1"),
                 "Nouveau",
-                LocalDate.of(2025, 12, 25),
+                LocalDate.of(2026, 12, 25),
                 "todo",
                 "P2");
     }

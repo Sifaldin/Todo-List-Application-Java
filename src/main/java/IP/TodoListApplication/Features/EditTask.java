@@ -63,7 +63,7 @@ public class EditTask extends Actions {
 
                     boolean isDateValid = true;
                     if (dateValidationRequired) {
-                        isDateValid = DateSorting.isDateValid("dd-mm-yyyy", parts[2]);
+                        isDateValid = DateSorting.isDateValid("dd-MM-yyyy", parts[2]);
                     }
 
                     if (isDateValid) {
