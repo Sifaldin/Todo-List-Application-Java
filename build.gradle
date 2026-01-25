@@ -55,7 +55,7 @@ pitest {
 
     targetClasses = ['IP.TodoListApplication.*']
     targetTests = ['unit.*', 'integration.*']
-    excludedMethods = ['readUserInput', 'showActionsInformation']
+    excludedMethods = ['*.readUserInput', '*.showActionsInformation']
 
     timestampedReports = false
 }
