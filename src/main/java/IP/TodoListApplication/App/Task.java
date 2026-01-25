@@ -66,6 +66,18 @@ public class Task {
      * @param id IP.TodoListApplication.App.Task's ID to set
      */
     public void setId(String id) {
+        if(id == null){
+            throw new IllegalArgumentException("id can't be null");
+        }
+        try{
+            int idInt=Integer.parseInt(id);
+            if(idInt<0){
+                throw new IllegalArgumentException("ID cannot be negative");
+            }
+        }catch( NumberFormatException e){
+            throw new IllegalArgumentException("id should be a valid number");
+        }
+
         this.id = id;
     }
 
@@ -74,6 +86,9 @@ public class Task {
      */
 
     public void setTitle(String title) {
+        if(title == null || title.trim().isEmpty()){
+            throw new IllegalArgumentException("title can't be empty");
+        }
         this.title = title;
     }
 
@@ -81,6 +96,9 @@ public class Task {
      * @param dueDate IP.TodoListApplication.App.Task's due date to set
      */
     public void setDueDate(LocalDate dueDate) {
+        if(dueDate != null && dueDate.isBefore(LocalDate.now())){
+            throw new IllegalArgumentException("dueDate is not valid ");
+        }
         this.dueDate = dueDate;
     }
 
@@ -88,13 +106,25 @@ public class Task {
      * @param status IP.TodoListApplication.App.Task's status to set
      */
     public void setStatus(String status) {
-        this.status = status;
+        if(status == null){
+            throw new IllegalArgumentException("status can't be null");
+        }
+        String s=status.trim().toLowerCase();
+        if(s.equals("todo")||s.equals("doing")||s.equals("done")||s.equals("in progress")){
+            this.status=status;
+        }else{
+            throw new IllegalArgumentException("status invalid: should be 'todo' /'doing'/'done' or 'in progress'  ");
+        }
+
     }
 
     /**
      * @param projectName IP.TodoListApplication.App.Task's project name to set
      */
     public void setProjectName(String projectName) {
+        if(projectName == null){
+            throw new IllegalArgumentException("project name can't be null");
+        }
         this.projectName = projectName;
     }
 

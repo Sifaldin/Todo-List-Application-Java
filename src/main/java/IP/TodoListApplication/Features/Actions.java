@@ -1,5 +1,6 @@
 package IP.TodoListApplication.Features;
 
+
 /**
  * This abstract class is part of the TodoList application.
  * Actions holds all methods to shared among all features and sorting classes
@@ -30,6 +31,7 @@ public abstract class Actions {
      * user among all features classes, it's main purpose is
      * to ease usage and minimize crashes
      */
+
     public abstract void showActionsInformation();
 
     /**
