@@ -11,9 +11,10 @@ plugins {
     id 'jacoco'
     id 'application'
     id 'checkstyle'
-
+    id 'info.solidsoft.pitest' version '1.15.0'
 
 }
+
 checkstyle {
     toolVersion = '10.12.4'
     configFile = file("config/checkstyle/checkstyle.xml")
@@ -31,3 +32,32 @@ dependencies {
 application {
     mainClassName = 'IP.TodoListApplication.Main'
 }
+pitest {
+    threads = 4
+    outputFormats = ['HTML']
+
+    mutators = [
+            'CONDITIONALS_BOUNDARY',
+            'EMPTY_RETURNS',
+            'FALSE_RETURNS',
+            'INCREMENTS',
+            'INVERT_NEGS',
+            'MATH',
+            'NEGATE_CONDITIONALS',
+            'NULL_RETURNS',
+            'PRIMITIVE_RETURNS',
+            'TRUE_RETURNS'
+    ]
+        excludedClasses = [
+                'IP.TodoListApplication.Main',
+        ]
+
+
+    targetClasses = ['IP.TodoListApplication.*']
+    targetTests = ['unit.*', 'integration.*']
+    excludedMethods = ['readUserInput', 'showActionsInformation']
+
+    timestampedReports = false
+}
+
+

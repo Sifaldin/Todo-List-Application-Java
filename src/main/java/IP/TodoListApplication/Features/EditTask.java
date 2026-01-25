@@ -3,6 +3,7 @@ package IP.TodoListApplication.Features;
 import IP.TodoListApplication.App.TodoList;
 import IP.TodoListApplication.DataSorting.DateSorting;
 
+import javax.annotation.processing.Generated;
 import java.util.Scanner;
 
 
@@ -22,6 +23,7 @@ public class EditTask extends Actions {
      * on how editing a task should be used for the user to
      * to ease usage and minimize crashes
      */
+
     @Override
     public void showActionsInformation() {
         System.out.println("");
@@ -45,6 +47,7 @@ public class EditTask extends Actions {
      *
      * @return userInput user's inserted information
      */
+
     @Override
     public String readUserInput() {
         while (true) {
