@@ -1,4 +1,4 @@
-package unit;
+package unit.DataSorting;
 
 import IP.TodoListApplication.DataSorting.DateSorting;
 import org.junit.Assert;

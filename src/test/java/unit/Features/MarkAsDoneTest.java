@@ -32,7 +32,7 @@ public class MarkAsDoneTest {
 
 
     @Test(expected = NullPointerException.class)
-    public void executeActions_shouldshouldThrowException_taskDoesNotExist(){
+    public void executeActions_shouldThrowException_taskDoesNotExist(){
         MarkAsDone markAsDone=new MarkAsDone();
         markAsDone.executeAction("33333");
     }
